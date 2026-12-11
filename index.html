@@ -41,7 +41,7 @@
    IDEA: a product page where the product is Deepak: release notes, a deploy log, feature cards.
    PICTURE: a cloud of glowing cyan-to-violet particles under a top light beam over a fading grid; it flows into a new shape per section.
    COLOUR and TYPE: deep space #05060a, white ink, cyan #5ee7ff to violet #9c8cff light and gradients, hairline borders; Inter tight-tracked, Geist Mono for code.
-   BACKDROP: faint circuit traces with travelling data pulses and drifting code fragments, masked away from the centre.
+   BACKDROP: faint circuit traces, far-off wireframe shapes, a receding grid horizon, rising data streams, with travelling data pulses and drifting code fragments, masked away from the centre.
    LAYOUT: hero with beam → stack strip → intro → bento capabilities → deploy log → project grid → experience timeline → education → beam CTA → footer with signature. */
 :root{color-scheme:dark;--cy:#5ee7ff;--vi:#9c8cff;--bg:#05060a;--s1:#0e0f11;--s2:#141518;--ink:#f7f8f8;--mid:#b4bcd0;--dim:#8a8f98;--b:rgba(255,255,255,.08);--b2:rgba(255,255,255,.14);--ok:#4cc38a;--sans:"Inter",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -600,6 +600,33 @@ else {
   const dmat = pmat.clone(); dmat.uniforms = T.UniformsUtils.clone(uni); dmat.uniforms.uSize.value = 60; dmat.uniforms.uMouse.value.set(999,999,0);
   const dust = new T.Points(dg, dmat); scene.add(dust);
 
+  // ---- extra depth: wireframe shapes drifting far behind, a perspective grid horizon, rising data streams ----
+  scene.fog = new T.Fog(0x05060a, 10, 34);
+  const lite = innerWidth < 820;
+  const floaters = new T.Group(); scene.add(floaters);
+  const wireGeos = [new T.IcosahedronGeometry(1, 0), new T.OctahedronGeometry(1, 0), new T.TorusGeometry(.8, .25, 8, 24), new T.BoxGeometry(1.2, 1.2, 1.2), new T.TetrahedronGeometry(1, 0)];
+  const FL = lite ? 7 : 16;
+  for (let i = 0; i < FL; i++) {
+    const g = new T.EdgesGeometry(wireGeos[i % wireGeos.length]);
+    const m = new T.LineSegments(g, new T.LineBasicMaterial({ color: i % 2 ? 0x5ee7ff : 0x9c8cff, transparent: true, opacity: .22 + Math.random()*.16, fog: true }));
+    const side = i % 2 ? 1 : -1;
+    m.position.set(side*(5 + Math.random()*9), rnd(7), -6 - Math.random()*16);
+    m.scale.setScalar(.35 + Math.random()*.9);
+    m.userData = { rx: rnd(.004), ry: rnd(.005), bob: Math.random()*6.28, y0: m.position.y };
+    floaters.add(m);
+  }
+  // perspective grid floor that recedes to a horizon
+  const grid = new T.GridHelper(80, 60, 0x5ee7ff, 0x2a3350);
+  grid.material.transparent = true; grid.material.opacity = .22; grid.material.fog = true;
+  grid.position.set(0, -4.6, -12); scene.add(grid);
+  // rising data streams: columns of points that drift upward
+  const SC = lite ? 10 : 22, SP = 18, sg = new T.BufferGeometry(), sp = new Float32Array(SC*SP*3), sr = new Float32Array(SC*SP), sx = [];
+  for (let c = 0; c < SC; c++) { const x = (c % 2 ? 1 : -1)*(6 + Math.random()*12), z = -8 - Math.random()*14; sx.push([x, z, .02 + Math.random()*.03]);
+    for (let k = 0; k < SP; k++) { const j = (c*SP + k)*3; sp[j] = x; sp[j+1] = -8 + k*.9 + Math.random()*.3; sp[j+2] = z; sr[c*SP + k] = Math.random(); } }
+  sg.setAttribute("position", new T.BufferAttribute(sp, 3)); sg.setAttribute("aRand", new T.BufferAttribute(sr, 1));
+  const smat = pmat.clone(); smat.uniforms = T.UniformsUtils.clone(uni); smat.uniforms.uSize.value = 70; smat.uniforms.uMouse.value.set(999,999,0);
+  const streams = new T.Points(sg, smat); scene.add(streams);
+
   const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
   size(); addEventListener("resize", size);
 
@@ -626,6 +653,14 @@ else {
     ray.setFromCamera(ndc, cam); if (ray.ray.intersectPlane(plane, hit)) uni.uMouse.value.copy(hit); else uni.uMouse.value.set(99,99,0);
     uni.uTime.value = t; dmat.uniforms.uTime.value = t;
     dust.rotation.y = t*.008;
+    if (!reduce) {
+      floaters.children.forEach(m => { const u = m.userData; m.rotation.x += u.rx; m.rotation.y += u.ry; m.position.y = u.y0 + Math.sin(t*.4 + u.bob)*.5; });
+      floaters.position.y = scrollY*.0012; floaters.rotation.y = Math.sin(t*.05)*.08;
+      grid.position.z = -12 + (t*.6) % (80/60);
+      const pa = sg.attributes.position.array;
+      for (let c = 0; c < SC; c++) { const v = sx[c][2]; for (let k = 0; k < SP; k++) { const j = (c*SP + k)*3 + 1; pa[j] += v; if (pa[j] > 9) pa[j] = -8; } }
+      sg.attributes.position.needsUpdate = true; smat.uniforms.uTime.value = t;
+    }
     cam.position.x += (mouse.x*1.2 - cam.position.x)*.04; cam.position.y += (-mouse.y*.8 - cam.position.y)*.04; cam.lookAt(0,0,0);
     R.render(scene, cam);
     if (!reduce && !document.hidden) requestAnimationFrame(frame);

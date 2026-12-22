@@ -84,8 +84,8 @@ const AI=[
 ];
 const VIDEOS=[
  /* YouTube videos: put the video id (the part after youtu.be/) in yt. Poster comes from YouTube automatically. */
- {yt:"JI18DQI_2dc",poster:"video-meta-quest.jpg",title:"Exploring Meta Quest 3",meta:"Edit · AevyTv Cohort 10 · 4:14",
-  note:"Paced a long raw recording down to the target length, then used J-cuts, L-cuts and zoom cuts throughout to keep it moving."},
+ {yt:"1ipCnkKuIZQ",poster:"video-meta-quest.jpg",title:"Meta Quest 3 VR Headset",meta:"Edit · AevyTv Cohort 10 · 4:49",
+  note:"Paced a long raw recording down to the target length, then added B-roll and used J-cuts, L-cuts and zoom cuts throughout to keep it moving."},
  {yt:"FrW878Mhr30",poster:"video-ai-revolution.jpg",title:"AI Revolution in India",meta:"Edit · AevyTv Cohort 10 · 4:37",
   note:"Built a storyline from raw talking footage: hard cuts and jump cuts for pace, zoom cuts for emphasis, and dialogue rearranged so the argument flows."},
  /* Instagram reels: put the code from the reel link (instagram.com/reel/CODE/) in ig. They show in a separate Reels row. */

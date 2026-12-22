@@ -83,9 +83,14 @@ const AI=[
  {img:"ai-31.jpg",title:"Red room",tool:"Gemini",prompt:"side portrait in deep red light, sunglasses, chains and an earring"}
 ];
 const VIDEOS=[
- {video:"video-1.mp4",poster:"video-1.jpg",title:"Your first film",meta:"SHORT FILM",link:""},
- {video:"video-2.mp4",poster:"video-2.jpg",title:"A reel",meta:"REEL",link:""},
- {video:"video-3.mp4",poster:"video-3.jpg",title:"Behind the scenes",meta:"BTS",link:""}
+ /* YouTube videos: put the video id (the part after youtu.be/) in yt. Poster comes from YouTube automatically. */
+ {yt:"JI18DQI_2dc",poster:"video-meta-quest.jpg",title:"Exploring Meta Quest 3",meta:"Edit · AevyTv Cohort 10 · 4:14",
+  note:"Paced a long raw recording down to the target length, then used J-cuts, L-cuts and zoom cuts throughout to keep it moving."},
+ {yt:"FrW878Mhr30",poster:"video-ai-revolution.jpg",title:"AI Revolution in India",meta:"Edit · AevyTv Cohort 10 · 4:37",
+  note:"Built a storyline from raw talking footage: hard cuts and jump cuts for pace, zoom cuts for emphasis, and dialogue rearranged so the argument flows."},
+ /* Instagram reels: put the code from the reel link (instagram.com/reel/CODE/) in ig. They show in a separate Reels row. */
+ {ig:"C9U94NHPb_A",title:"Full Nibba mode",meta:"Instagram reel · 2024 · 1 min",
+  note:"A comedy skit with my friend Gaurav. I was the cameraman and director, and edited it for Instagram."}
 ];
 const FLOATING=["dew-leaf-1.jpg","neon-magenta.jpg","ixora-petal-1.jpg","neon-teal.jpg","moss-dew-1.jpg","neon-red.jpg","hills.jpg","neon-ember.jpg"];
 /* ==== END EDIT ==== */

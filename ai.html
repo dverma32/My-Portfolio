@@ -112,6 +112,33 @@ body.intro .skipi{opacity:1;pointer-events:auto}
 @media(max-width:860px){.vsp{flex-direction:column;gap:12px;width:100%}.vsp .vimg img{max-height:58svh}.vhow{flex:none;width:min(520px,100%);max-height:none;animation-name:hup}.vhow:not([open]) summary{padding-bottom:16px}
  @keyframes hup{from{opacity:0;transform:translateY(14px)}}.vw{overflow:auto;align-items:flex-start;padding-top:70px;padding-bottom:84px}.vw>button{position:fixed;z-index:2}}
 
+
+
+/* reels */
+.reels{margin-top:34px}.rhead small{font:12px var(--mono);color:var(--cy)}.rhead h3{font-size:clamp(24px,2.6vw,32px);margin:4px 0 14px}
+.rrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,220px));gap:14px}
+.rl{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--b);background:var(--s1);padding:0;text-align:left;color:var(--ink);display:block;width:100%;transition:border-color .3s,transform .3s}
+.rl:hover{border-color:rgba(156,140,255,.5);transform:translateY(-3px)}
+.rl img{width:100%;height:100%;object-fit:cover}
+.rlbg{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(156,140,255,.55),transparent 55%),radial-gradient(circle at 75% 80%,rgba(94,231,255,.45),transparent 55%),#0b0c10;display:grid;place-items:center}
+.rlbg i{font:700 15px var(--mono);font-style:normal;letter-spacing:.1em;color:rgba(255,255,255,.75);border:1.5px solid rgba(255,255,255,.6);border-radius:12px;padding:12px 11px}
+.rl .pl{position:absolute;left:50%;top:50%;translate:-50% -50%;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f7f8f8;color:#05060a;font-size:15px;margin-top:44px}
+.rl .m{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(5,6,10,.9));display:flex;flex-direction:column;gap:2px}
+.rl .m b{font-size:15px}.rl .m span{font:11px var(--mono);color:var(--dim)}
+.igw{width:min(400px,92vw);height:min(760px,calc(100svh - 150px));border-radius:14px;overflow:hidden;background:#fff}
+.igw iframe{width:100%;height:100%;border:0;display:block}
+
+/* link-out player for the preview sandbox */
+.vout{position:relative;display:block;width:min(1000px,92vw);aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;color:#fff}
+.vout.tall{width:min(380px,80vw);aspect-ratio:9/16}
+.vout img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:76px;height:76px;border-radius:50%;background:#f7f8f8;color:#05060a;display:grid;place-items:center;font-size:24px}
+.vlab{position:absolute;left:50%;bottom:18px;translate:-50% 0;font:600 14px var(--mono);background:rgba(5,6,10,.75);padding:9px 14px;border-radius:99px;white-space:nowrap}
+/* youtube */
+.ytw{width:min(1100px,92vw);aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ytw iframe{width:100%;height:100%;border:0;display:block}
+.vnote{align-self:center;padding:10px 6px}.vnote small{font:12px var(--mono);color:var(--cy)}.vnote h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin:6px 0 10px}.vnote p{color:var(--mid);margin:0 0 10px}.vnote .more2{color:var(--dim);font:12px var(--mono)}
+
 /* about extras */
 .skl{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin:20px 0 4px}
 .skl small{display:block;font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
@@ -329,6 +356,7 @@ h2.big.on .w>i{transform:none}
 /* videos */
 .vid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
 .vid .side{display:grid;gap:14px}
+.vid.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:800px){.vid.two{grid-template-columns:1fr}}
 .vc2{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--b);background:var(--s1);text-align:left;display:block;width:100%;transition:border-color .3s,box-shadow .3s}
 .vc2:hover{border-color:rgba(156,140,255,.5);box-shadow:0 0 40px rgba(156,140,255,.18)}
 .vc2 img{width:100%;height:100%;object-fit:cover;display:block}
@@ -574,13 +602,14 @@ h2.big .l2{filter:none!important}
 .sky b::after{box-shadow:0 0 8px 2px rgba(255,255,255,.6)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="data.js?v=20261222g"></script>
+<script src="data.js?v=20261222l"></script>
 <script>
 {
 
 
 const $=s=>document.querySelector(s);
 /* which page is this? "" = home, or stills / nature / ai / videos */
+const SANDBOX=!!window.claude||/claude|anthropic/i.test(location.hostname);
 const PAGE=document.body.dataset.page||"",SUB=!!PAGE,CAT={stills:"stills.html",nature:"nature.html",ai:"ai.html",design:"design.html",videos:"videos.html"};
 document.querySelectorAll(".links a,.fcol a").forEach(a=>{const h=a.getAttribute("href");if(!h||h[0]!=="#")return;const id=h.slice(1);
   if(CAT[id]){a.href=CAT[id];if(id===PAGE)a.classList.add("on")}else if(SUB&&id!=="contact")a.href="index.html"+h});
@@ -652,8 +681,12 @@ $("#aiG").innerHTML=AI.map((p,i)=>`<button class="ph" data-g="a" data-i="${i}" a
 $("#aiMore").firstChild.textContent="See all "+AI.length+" AI pictures ";if(SUB)$("#aiG").classList.remove("cut");
 
 /* videos */
-const vcard=(v,i)=>`<button class="vc2" data-g="v" data-i="${i}" aria-label="Play ${esc(v.title)}">${pic(v.poster,v.title,v.title)}<span class="pl">▶</span><span class="m"><b>${esc(v.title)}</b><span>${esc(v.meta)}</span></span></button>`;
-$("#vidG").innerHTML=VIDEOS.length?vcard(VIDEOS[0],0)+`<div class="side">${VIDEOS.slice(1).map((v,i)=>vcard(v,i+1)).join("")}</div>`:"";
+const vposter=v=>v.poster||(v.yt?`https://i.ytimg.com/vi/${v.yt}/maxresdefault.jpg`:"");
+const vcard=(v,i)=>`<button class="vc2" data-g="v" data-i="${i}" aria-label="Play ${esc(v.title)}">${pic(vposter(v),v.title,v.title)}<span class="pl">▶</span><span class="m"><b>${esc(v.title)}</b><span>${esc(v.meta)}</span></span></button>`;
+{const LONG=VIDEOS.map((v,i)=>[v,i]).filter(x=>!x[0].ig),REELS=VIDEOS.map((v,i)=>[v,i]).filter(x=>x[0].ig),g=$("#vidG");
+ g.classList.toggle("two",LONG.length===2);
+ g.innerHTML=LONG.length===2?LONG.map(x=>vcard(...x)).join(""):LONG.length?vcard(...LONG[0])+(LONG.length>1?`<div class="side">${LONG.slice(1).map(x=>vcard(...x)).join("")}</div>`:`<div class="vnote"><small>${esc(LONG[0][0].meta||"")}</small><h3>${esc(LONG[0][0].title)}</h3>${LONG[0][0].note?`<p>${esc(LONG[0][0].note)}</p>`:""}</div>`):"";
+ if(REELS.length){const r=document.createElement("div");r.className="reels";r.innerHTML=`<div class="rhead"><small>Short-form</small><h3>Reels</h3></div><div class="rrow">${REELS.map(([v,i])=>`<button class="rl" data-g="v" data-i="${i}" aria-label="Play ${esc(v.title)}">${v.poster?pic(v.poster,v.title,v.title):`<span class="rlbg"><i>IG</i></span>`}<span class="pl">▶</span><span class="m"><b>${esc(v.title)}</b><span>${esc(v.meta||"")}</span></span></button>`).join("")}</div>`;g.after(r)}}
 
 /* viewer */
 if(PAGE==="stills")$("#stG").innerHTML=STILLS.map((p,i)=>`<button class="ph" data-g="s" data-i="${i}" aria-label="Open ${esc(p.title)}">${pic(p.img,p.title,p.title)}<span class="m"><b>${esc(p.title)}</b><span>${esc(p.tag||"")}</span></span></button>`).join("");
@@ -674,6 +707,7 @@ if(PAGE==="stills")$("#stG").innerHTML=STILLS.map((p,i)=>`<button class="ph" dat
 /* testimonials */
 {const T=typeof TESTIMONIALS!=="undefined"?TESTIMONIALS:[];
  if(T.length){const g=$("#tstG");g.hidden=false;g.innerHTML=T.map(t=>`<blockquote class="card"><p>“${esc(t.quote)}”</p><footer><b>${esc(t.name)}</b>${t.role?`<span>${esc(t.role)}</span>`:""}</footer></blockquote>`).join("")}}
+
 /* design: cards on the homepage, full case studies on design.html */
 const DES=typeof DESIGN!=="undefined"?DESIGN:[];const DFLAT=[];DES.forEach(p=>p.items.forEach(it=>DFLAT.push(Object.assign({project:p.title,tool:"ChatGPT (AI-assisted)"},it))));
 $("#dCnt").textContent="· "+DES.length+" projects";
@@ -689,6 +723,13 @@ $("#dCnt").textContent="· "+DES.length+" projects";
 const lists={s:STILLS,n:()=>natView,a:AI,d:DFLAT,v:VIDEOS};
 const vw=$("#vw");let L=[],I=0,G="s",back=null;
 const rv=()=>{const p=L[I];let m;
+  /* inside the Claude preview, players from other sites are blocked: link out instead */
+  if(G==="v"&&(p.yt||p.ig)&&SANDBOX){const u=p.yt?`https://youtu.be/${encodeURIComponent(p.yt)}`:`https://www.instagram.com/reel/${encodeURIComponent(p.ig)}/`,w=p.yt?"YouTube":"Instagram";
+    $("#vs").innerHTML=`<a class="vout${p.ig?" tall":""}" href="${u}" target="_blank" rel="noopener">${p.poster?`<img src="${esc(p.poster)}" alt="${esc(p.title)}">`:`<span class="rlbg"><i>${p.yt?"YT":"IG"}</i></span>`}<span class="vplay">▶</span><span class="vlab">Watch on ${w} ↗</span></a><div class="vc">${esc(p.title)}${p.note?` <span style="color:var(--dim);font-weight:400">· ${esc(p.note)}</span>`:""}<small style="display:block;margin-top:6px">This preview can't play ${w} videos inside the page; on your live site they play right here.</small></div>`;return}
+  if(G==="v"&&p.ig){
+    $("#vs").innerHTML=`<div class="igw"><iframe src="https://www.instagram.com/reel/${encodeURIComponent(p.ig)}/embed/" title="${esc(p.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe></div><div class="vc">${esc(p.title)}${p.note?` <span style="color:var(--dim);font-weight:400">· ${esc(p.note)}</span>`:""} <a href="https://www.instagram.com/reel/${esc(p.ig)}/" target="_blank" rel="noopener" style="color:var(--cy)">Watch on Instagram ↗</a></div>`;return}
+  if(G==="v"&&p.yt){m=`<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.yt)}?autoplay=1&rel=0&modestbranding=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    $("#vs").innerHTML=m+`<div class="vc">${esc(p.title)}${p.note?` <span style="color:var(--dim);font-weight:400">· ${esc(p.note)}</span>`:""} <a href="https://youtu.be/${esc(p.yt)}" target="_blank" rel="noopener" style="color:var(--cy)">Watch on YouTube ↗</a></div>`;return}
   if(G==="v"){m=p.link?`<div class="empty" style="display:grid"><div><b>${esc(p.title)}</b><a class="btn g" style="margin-top:10px" href="${esc(p.link)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>`
     :`<video src="${esc(p.video)}" poster="${esc(p.poster)}" controls autoplay playsinline onerror="this.outerHTML='<div class=&quot;empty&quot;><div><b>Video not added yet</b>add <code>${esc(esc(p.video))}</code> next to index.html</div></div>'"></video>`}
   else{const ai=G==="a"||G==="d",rows=G==="d"?[["Project",p.project],["Tool",p.tool]]:ai?[["Tool",p.tool]]:[["Camera","iPhone 14"],["Light",p.light],["Setup",p.setup]];
